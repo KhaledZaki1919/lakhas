@@ -31,7 +31,7 @@ public enum ValueSource: String, Codable, Sendable {
 }
 
 /// kcal and macro grams.
-public struct Macros: Sendable, Equatable {
+public struct Macros: Codable, Sendable, Equatable {
     public var kcal: Double
     public var protein: Double
     public var carbs: Double

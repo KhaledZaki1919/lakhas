@@ -66,7 +66,7 @@ public struct MealAnalysis: Codable, Equatable, Sendable, AIValidatable {
 }
 
 /// An editable line on the review screen. Totals are always grams × per-100 g (§7.3).
-public struct DraftItem: Identifiable, Equatable, Sendable {
+public struct DraftItem: Codable, Identifiable, Equatable, Sendable {
     public let id: UUID
     public var nameAr: String
     public var nameEn: String

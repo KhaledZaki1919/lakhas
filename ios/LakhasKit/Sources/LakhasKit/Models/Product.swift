@@ -70,7 +70,7 @@ public final class Product {
 }
 
 /// A product as shown on the barcode screens, from the local library, Open Food Facts or a label.
-public struct ProductInfo: Equatable, Sendable {
+public struct ProductInfo: Codable, Equatable, Sendable {
     public var barcode: String
     public var nameAr: String
     public var nameEn: String

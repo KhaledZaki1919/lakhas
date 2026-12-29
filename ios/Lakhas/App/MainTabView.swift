@@ -32,6 +32,7 @@ struct MainTabView: View {
                 .tag(AppTab.workouts)
         }
         .background(SnapshotPublisher())
+        .background(JournalTasks())
         .safeAreaInset(edge: .bottom, spacing: 0) {
             LakhasTabBar(selection: $tab) {
                 logRequest = LogRequest(date: .now, mealType: nil)

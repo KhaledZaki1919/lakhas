@@ -9,7 +9,7 @@ import UIKit
 @MainActor
 @Observable
 final class AccountModel {
-    private let service: AccountService
+    let service: AccountService
     private(set) var session: StoredSession?
     private(set) var info: AccountInfo?
     @ObservationIgnored private var observer: NSObjectProtocol?

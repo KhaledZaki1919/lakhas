@@ -3,6 +3,7 @@ import { ApiError, errorBody, langOf } from "../lib/errors";
 import { LIMITS, bodyLimit, ipRateLimit } from "../lib/limits";
 import { log } from "../lib/log";
 import type { ApiEnv } from "../types";
+import { backups } from "./backups";
 import { account } from "./account";
 import { auth } from "./auth";
 import { pages } from "./pages";
@@ -28,6 +29,8 @@ app.use(
 );
 app.route("/", pages);
 
+app.use("/v1/backups/*", bodyLimit(LIMITS.backupChunkBytes));
+app.route("/v1/backups", backups);
 app.use("/v1/*", bodyLimit(LIMITS.jsonBodyBytes));
 app.route("/v1/auth", auth);
 app.route("/v1/account", account);
@@ -46,6 +49,9 @@ export async function scheduled(_controller: ScheduledController, env: Env): Pro
   const now = Date.now();
   const oldDay = new Date(now - USAGE_KEEP_DAYS * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
   await env.DB.batch([
+    env.DB.prepare("DELETE FROM snapshots WHERE completed IS NULL AND created < ?").bind(
+      now - 86400000,
+    ),
     env.DB.prepare("DELETE FROM request_nonces WHERE created_at < ?").bind(now - NONCE_TTL_MS),
     env.DB.prepare("DELETE FROM refresh_tokens WHERE expires_at < ?").bind(now),
     env.DB.prepare("DELETE FROM recovery_tickets WHERE expires_at < ?").bind(now),

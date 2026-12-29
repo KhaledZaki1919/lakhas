@@ -2,7 +2,7 @@ import Foundation
 
 /// An editable recipe: what an import returns and what the recipe screen edits. Totals are
 /// always grams × per-100 g, summed over the ingredients of the whole recipe.
-public struct RecipeDraft: Equatable, Sendable {
+public struct RecipeDraft: Codable, Equatable, Sendable {
     public static let servingsRange = 1...50
 
     public var titleAr: String

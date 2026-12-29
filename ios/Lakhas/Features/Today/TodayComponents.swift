@@ -305,6 +305,7 @@ struct SettingsView: View {
                 .accessibilityIdentifier("ax.settings.ai")
             }
             Section {
+                NavigationLink("settings.backup") { JournalSettings() }
                 NavigationLink("settings.remind") { ReminderSettings() }
             }
             Section {
