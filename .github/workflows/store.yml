@@ -1,0 +1,44 @@
+name: Store preflight
+on:
+  push:
+    branches: [feature/testflight-prep]
+    paths: ["ios/**", ".github/workflows/store.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: store-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  release:
+    runs-on: macos-15
+    timeout-minutes: 35
+    defaults:
+      run:
+        working-directory: ios
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check SDK and resources
+        run: |
+          xcodebuild -version
+          test "$(xcrun --sdk iphoneos --show-sdk-version | cut -d. -f1)" -ge 26
+          python3 scripts/check-strings.py
+          plutil -lint Lakhas/Resources/PrivacyInfo.xcprivacy
+          brew install xcodegen
+          xcodegen generate --spec project.store.yml
+      - name: Compile unsigned Store release
+        run: |
+          xcodebuild build -scheme Lakhas -project Lakhas.xcodeproj -configuration Release \
+            -destination 'generic/platform=iOS' -derivedDataPath build/Store \
+            CURRENT_PROJECT_VERSION=${{ github.run_number }} CODE_SIGNING_ALLOWED=NO -quiet
+          app=build/Store/Build/Products/Release-iphoneos/Lakhas.app
+          test -f "$app/PrivacyInfo.xcprivacy"
+          test -d "$app/PlugIns/LakhasWidgets.appex"
+          test -d "$app/PlugIns/LakhasShare.appex"
+          ditto -c -k --keepParent "$app" build/Lakhas-store-unsigned.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Lakhas-store-unsigned
+          path: ios/build/Lakhas-store-unsigned.zip
+          retention-days: 7
+          if-no-files-found: error

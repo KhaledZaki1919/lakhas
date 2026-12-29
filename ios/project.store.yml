@@ -1,12 +1,18 @@
-# XcodeGen spec — future App Store build (ADR-027 §10): the full app (extensions included) with
-# LAKHAS_STORE, which hides sideload-only screens (capability probe, sideloading status).
-# Not built by CI yet; needs a paid developer account, a fixed team and App Group to ship.
-#   xcodegen generate --spec project.store.yml
+# Release configuration for device preflight and subsequent TestFlight signing.
 include:
   - project.full.yml
-
+settings:
+  base:
+    CODE_SIGN_STYLE: Automatic
+    CODE_SIGN_IDENTITY: "Apple Development"
+    DEVELOPMENT_TEAM: "$(LAKHAS_TEAM_ID)"
+    MARKETING_VERSION: "0.2.0"
 targets:
   Lakhas:
     settings:
       base:
         SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) LAKHAS_EXTENSIONS LAKHAS_STORE"
+  LakhasWidgets:
+    settings:
+      base:
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) LAKHAS_STORE"
