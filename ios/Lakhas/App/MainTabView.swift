@@ -27,10 +27,11 @@ struct MainTabView: View {
             NavigationStack { ExploreView() }
                 .toolbar(.hidden, for: .tabBar)
                 .tag(AppTab.explore)
-            NavigationStack { PlaceholderView(titleKey: "tab.workouts") }
+            NavigationStack { WorkoutScreen() }
                 .toolbar(.hidden, for: .tabBar)
                 .tag(AppTab.workouts)
         }
+        .background(SnapshotPublisher())
         .safeAreaInset(edge: .bottom, spacing: 0) {
             LakhasTabBar(selection: $tab) {
                 logRequest = LogRequest(date: .now, mealType: nil)

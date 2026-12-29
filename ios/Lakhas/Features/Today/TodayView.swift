@@ -71,6 +71,7 @@ private struct DayContent: View {
             Section {
                 TodayHeader(date: date, isToday: isToday)
                 DateStrip(selectedDate: $selectedDate)
+                WaterTracker(date: date, goal: targets.waterMl)
                 CalorieRing(eaten: eaten.kcal, target: targets.calories, format: format)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, Theme.Space.xs)

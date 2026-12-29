@@ -5,7 +5,10 @@ import WidgetKit
 @main
 struct LakhasWidgetsBundle: WidgetBundle {
     var body: some Widget {
+        TodayWidget()
+        #if !LAKHAS_STORE
         ProbeWidget()
+        #endif
     }
 }
 

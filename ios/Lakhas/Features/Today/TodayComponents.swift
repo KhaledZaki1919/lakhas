@@ -255,12 +255,6 @@ struct CelebrationView: View {
     }
 }
 
-struct ProgressScreen: View {
-    var body: some View {
-        PlaceholderView(titleKey: "progress.title")
-    }
-}
-
 /// Settings (Phase 11 adds goals, language, units, reminders, backup).
 struct SettingsView: View {
     @Environment(AccountModel.self) private var account
@@ -309,6 +303,9 @@ struct SettingsView: View {
                     }
                 }
                 .accessibilityIdentifier("ax.settings.ai")
+            }
+            Section {
+                NavigationLink("settings.remind") { ReminderSettings() }
             }
             Section {
                 VStack(alignment: .leading, spacing: Theme.Space.xxs) {
